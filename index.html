@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pattimura - Kelompok Dua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #FFDA00, #fdb095);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 218, 0, 0.2);
+            color: #FFDA00;
+        }
+
+        .btn-register {
+            background: linear-gradient(90deg, #FFDA00, #fdb095);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 218, 0, 0.4);
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 50px;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 72px;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: #ddd;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-discover {
+            background: linear-gradient(90deg, #4b0082, #9f7aea);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-discover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(159, 122, 234, 0.5);
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-box h3 {
+            font-size: 32px;
+            color: #FFDA00;
+            margin-bottom: 5px;
+        }
+
+        .featured-nft {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes naikTurun {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .gambar-gerak {
+            animation: naikTurun 3.5s infinite ease-in-out;
+            max-width: 400px;
+            filter: drop-shadow(0 20px 40px rgba(255, 218, 0, 0.3));
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 218, 0, 0.1);
+            margin: 50px;
+            border-radius: 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .btn-join {
+            background: linear-gradient(90deg, #1e3a8a, #60a5fa);
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-join:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(96, 165, 250, 0.5);
+        }
+
+        /* Tokoh Page */
+        .section-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 60px 0 40px;
+            text-align: center;
+            background: linear-gradient(90deg, #FFDA00, #fdb095);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tokoh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 50px;
+            margin-bottom: 60px;
+        }
+
+        .tokoh-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tokoh-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 218, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tokoh-card:hover::before {
+            left: 100%;
+        }
+
+        .tokoh-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #FFDA00;
+            box-shadow: 0 15px 40px rgba(255, 218, 0, 0.3);
+        }
+
+        .tokoh-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 4px solid #FFDA00;
+            transition: all 0.3s ease;
+        }
+
+        .tokoh-card:hover .tokoh-avatar {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(255, 218, 0, 0.5);
+        }
+
+        .tokoh-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #FFDA00;
+        }
+
+        .tokoh-card p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        /* Modal/Popup untuk Detail Tokoh */
+        .tokoh-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tokoh-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.95), rgba(42, 82, 152, 0.95));
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid #FFDA00;
+            box-shadow: 0 20px 60px rgba(255, 218, 0, 0.3);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 218, 0, 0.2);
+            border: 2px solid #FFDA00;
+            color: #FFDA00;
+            font-size: 28px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #FFDA00;
+            color: #000;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 218, 0, 0.3);
+        }
+
+        .modal-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #FFDA00;
+            box-shadow: 0 10px 30px rgba(255, 218, 0, 0.4);
+        }
+
+        .modal-header-text h2 {
+            font-size: 36px;
+            color: #FFDA00;
+            margin-bottom: 10px;
+        }
+
+        .modal-header-text .role {
+            font-size: 18px;
+            color: #fdb095;
+            font-style: italic;
+        }
+
+        .modal-body {
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        .modal-body h3 {
+            color: #FFDA00;
+            font-size: 24px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal-body li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .modal-body li::before {
+            content: '⚔️';
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-avatar {
+                width: 150px;
+                height: 150px;
+            }
+
+            .modal-header-text h2 {
+                font-size: 28px;
+            }
+        }
+
+        /* Sejarah Page */
+        .timeline {
+            padding: 0 50px;
+            margin-bottom: 60px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 70px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% + 50px);
+            background: linear-gradient(180deg, #FFDA00, transparent);
+        }
+
+        .timeline-year {
+            min-width: 120px;
+            background: linear-gradient(135deg, #4b0082, #9f7aea);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            height: fit-content;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-content h3 {
+            color: #FFDA00;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content p {
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        /* Lokasi Page */
+        .lokasi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 0 50px;
+            margin-bottom: 60px;
+        }
+
+        .lokasi-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .lokasi-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFDA00;
+            box-shadow: 0 15px 40px rgba(255, 218, 0, 0.3);
+        }
+
+        .lokasi-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .lokasi-info {
+            padding: 25px;
+        }
+
+        .lokasi-info h3 {
+            font-size: 22px;
+            color: #FFDA00;
+            margin-bottom: 15px;
+        }
+
+        .lokasi-info p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        /* Faktor & Analisis Page */
+        .analisis-container {
+            padding: 0 50px;
+            margin-bottom: 60px;
+        }
+
+        .analisis-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .analisis-box h3 {
+            font-size: 28px;
+            color: #FFDA00;
+            margin-bottom: 20px;
+        }
+
+        .analisis-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .analisis-box li {
+            color: #ddd;
+            line-height: 1.8;
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .analisis-box li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #FFDA00;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            padding: 50px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-column h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #FFDA00;
+        }
+
+        .footer-column p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 218, 0, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+            .gambar-gerak {
+                max-width: 300px;
+            }
+
+            .tokoh-grid,
+            .lokasi-grid {
+                padding: 0 20px;
+            }
+
+            .timeline {
+                padding: 0 20px;
+            }
+
+            .analisis-container {
+                padding: 0 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Animated Fire Background -->
+<div class="fire-container">
+    <div class="fire fire1"></div>
+    <div class="fire fire2"></div>
+    <div class="fire fire3"></div>
+    <div class="fire fire4"></div>
+</div>
+
+<style>
+.fire-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.fire {
+    position: absolute;
+    width: 80px;        /* tipis */
+    height: 1400px;     /* SANGAT PANJANG */
+    border-radius: 50px;
+    opacity: 0.6;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #2b1a00,
+        #ffb700,
+        #ff6a00,
+        #2b1a00,
+        transparent
+    );
+    filter: blur(45px);
+    animation: fireMove 9s ease-in-out infinite;
+}
+
+
+.fire1 { left: 5%; animation-delay: 0s; }
+.fire2 { left: 35%; animation-delay: 2s; }
+.fire3 { left: 65%; animation-delay: 4s; }
+.fire4 { left: 85%; animation-delay: 1s; }
+
+@keyframes fireMove {
+    0% { transform: translateY(-150%) scale(0.8) rotate(0deg); opacity: 0.6; }
+    50% { transform: translateY(50%) scale(1.05) rotate(7deg); opacity: 0.8; }
+    100% { transform: translateY(200%) scale(0.8) rotate(-5deg); opacity: 0; }
+}
+</style>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Project Pattimura</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('tokoh')">Tokoh</a></li>
+            <li><a href="#" onclick="showPage('sejarah')">Sejarah</a></li>
+            <li><a href="#" onclick="showPage('lokasi')">Lokasi Bersejarah</a></li>
+            <li><a href="#" onclick="showPage('analisis')">Faktor & Analisis</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-register" onclick="showPage('team')">Our Team</button>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-content active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    <span style="background: linear-gradient(to right, #4b0082, #9f7aea); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Perang</span>
+                    <span style="background: linear-gradient(to right, #1e3a8a, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Maluku</span>
+                    <span style="background: linear-gradient(to right, #1e40af, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">(Pattimura)</span>
+                </h1>
+                <p>Perjuangan Pattimura dalam Perang Maluku pada awal abad ke-19 menunjukkan keberanian, kepemimpinan, dan keteguhan hati rakyat Maluku melawan penjajahan Belanda. Tidak hanya berfokus pada perlawanan fisik, perjuangannya juga mempertahankan martabat, budaya, dan hak hidup rakyat. Pattimura menjadi simbol nasionalisme dan inspirasi bagi generasi berikutnya, serta peringatan akan pentingnya keberanian kolektif dalam mengubah arah sejarah bangsa.</p>
+                <button class="btn-register" onclick="showPage('team')">Our Team</button>
+                <div class="stats">
+                    <div class="stat-box">
+                        <h3>5+</h3>
+                        <p>Tokoh</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>200+</h3>
+                        <p>Artefak</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>20000</h3>
+                        <p>Korban</p>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-nft">
+                <img class="gambar-gerak" src="https://png.pngtree.com/png-clipart/20221107/ourmid/pngtree-image-illustration-patimura-indonesian-national-hero-png-image_6427514.png" alt="Pattimura">
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <h2>Jelajahi Masa Lalu Perang Maluku</h2>
+            <button class="btn-join" onclick="showPage('sejarah')">Tap Here</button>
+        </div>
+    </div>
+
+    <!-- TOKOH PAGE -->
+    <div id="tokoh" class="page-content">
+        <h2 class="section-title">Tokoh-Tokoh Perang Maluku</h2>
+        <h2 class="section-title" style="font-size: 35px;"> Ketuk kartu untuk informasi lebih lanjut</h2>
+        <div class="tokoh-grid">
+            <div class="tokoh-card" onclick="openTokohModal('pattimura')">
+                <img class="tokoh-avatar" src="https://i.ibb.co.com/63LrNf6/pattimura-pahlawan-nasional-dari-tanah-maluku-ini-sosoknya-43.jpg" alt="Foto Kapitan Pattimura">
+                <h3>Kapitan Pattimura</h3>
+                <p>Thomas Matulessy atau Kapitan Pattimura adalah pahlawan nasional yang memimpin perlawanan rakyat Maluku melawan kolonialisme Belanda pada tahun 1817.</p>
+            </div>
+            <div class="tokoh-card" onclick="openTokohModal('martha')">
+                <img class="tokoh-avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtcaOpzyfTzgx960VolriAuanCIDW1VR8lDA&s" alt="Foto Christina Martha Tiahahu">
+                <h3>Christina Martha Tiahahu</h3>
+                <p>Pahlawan wanita muda yang berjuang bersama Pattimura. Ia menolak menyerah meski ditangkap Belanda dan wafat dalam perjalanan ke Jawa.</p>
+            </div>
+            <div class="tokoh-card" onclick="openTokohModal('reebok')">
+                <img class="tokoh-avatar" src="https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/2022/01/28/1375044843.jpg" alt="Foto Anthonie Reebok">
+                <h3>Anthonie Reebok</h3>
+                <p>Residen Belanda yang menjadi target serangan dalam Perang Maluku. Benteng Duurstede yang dipimpinnya berhasil direbut pasukan Pattimura.</p>
+            </div>
+            <div class="tokoh-card" onclick="openTokohModal('paulus')">
+                <img class="tokoh-avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmW15pe0jQr9ghkcPpneIDO_Rn7PheO2bzsg&s" alt="Foto Paulus Tiahahu">
+                <h3>Paulus Tiahahu</h3>
+                <p>Ayah dari Martha Christina Tiahahu dan salah satu pemimpin perjuangan di Nusa Laut yang mendukung perlawanan Pattimura.</p>
+            </div>
+            <div class="tokoh-card" onclick="openTokohModal('said')">
+                <img class="tokoh-avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVbBCZ9SjgvlWrMzpaUYYccqazms-NkKsroQ&s" alt="Foto Said Perintah">
+                <h3>Said Perintah</h3>
+                <p>Salah satu pemimpin pasukan yang berjuang bersama Pattimura dalam menghadapi Belanda di kepulauan Maluku.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TOKOH -->
+    <div id="tokohModal" class="tokoh-modal" onclick="closeTokohModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeTokohModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- SEJARAH PAGE -->
+<div id="sejarah" class="page-content">
+    <h2 class="section-title">Kronologi Perang Maluku</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-year">25 Maret 1817</div>
+            <div class="timeline-content">
+                <h3>Belanda Kembali ke Maluku</h3>
+                <p>Pemerintahan Inggris berakhir, Maluku diserahkan kembali ke Belanda. Kebijakan kolonial mulai diberlakukan lagi dan memicu kemarahan rakyat.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">14 Mei 1817</div>
+            <div class="timeline-content">
+                <h3>Rapat Rahasia di Hutan Kayu Putih</h3>
+                <p>Tokoh-tokoh rakyat Maluku berkumpul dan memilih Thomas Matulessy sebagai pemimpin perang dengan gelar Kapitan Pattimura.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">15–16 Mei 1817</div>
+            <div class="timeline-content">
+                <h3>Penyerbuan Benteng Duurstede</h3>
+                <p>Pasukan Pattimura menyerang dan berhasil merebut Benteng Duurstede di Saparua. Residen Belanda tewas. Ini menjadi titik awal pecahnya perang besar.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">20 Mei 1817</div>
+            <div class="timeline-content">
+                <h3>Serangan Balasan Belanda Gagal</h3>
+                <p>Pasukan Belanda mencoba merebut kembali benteng, tetapi berhasil dipukul mundur oleh pasukan rakyat Maluku.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">Mei – Juli 1817</div>
+            <div class="timeline-content">
+                <h3>Perlawanan Meluas ke Pulau-Pulau Lain</h3>
+                <p>Semangat perlawanan meluas ke Seram, Haruku, Hitu, dan daerah sekitar. Rakyat berusaha mempertahankan kemenangan awal.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">Juli 1817</div>
+            <div class="timeline-content">
+                <h3>Operasi Militer Besar Belanda</h3>
+                <p>Belanda mengirim pasukan besar dan merencanakan operasi darat serta laut untuk merebut kembali wilayah Maluku.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">Agustus 1817</div>
+            <div class="timeline-content">
+                <h3>Benteng Duurstede Direbut Kembali</h3>
+                <p>Belanda berhasil mengambil alih kembali Benteng Duurstede dan mulai menekan pergerakan pasukan Pattimura.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">Oktober – November 1817</div>
+            <div class="timeline-content">
+                <h3>Penangkapan Para Pemimpin</h3>
+                <p>Belanda mengepung daerah-daerah perlawanan dan menangkap para pemimpin, termasuk para komandan pasukan Pattimura.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-year">16 Desember 1817</div>
+            <div class="timeline-content">
+                <h3>Eksekusi Pattimura dan Tokoh Lain</h3>
+                <p>Pattimura dan pemimpin lain, termasuk Said Perintah, dieksekusi di Benteng Victoria, Ambon. Perang pun berakhir.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <!-- LOKASI PAGE -->
+<div id="lokasi" class="page-content">
+    <h2 class="section-title">Lokasi Bersejarah</h2>
+    <div class="lokasi-grid">
+
+        <div class="lokasi-card">
+            <div class="lokasi-image" style="
+                background-image: url('https://miro.medium.com/v2/resize:fit:1400/1*mmge3ev5A9DvYqwyId02zA.jpeg');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            "></div>
+            <div class="lokasi-info">
+                <h3>Pulau Saparua</h3>
+                <p>Pulau utama tempat Pattimura memimpin perlawanan. Banyak pertempuran penting terjadi di sini.</p>
+                <small>📍 Saparua • 🏛️ Sejarah • ⏳ Tahun 1817</small>
+            </div>
+        </div>
+
+        <div class="lokasi-card">
+            <div class="lokasi-image" style="
+                background-image: url('https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1545135797/WhatsApp_Image_2018-12-18_at_19.08.54_clmmpv.jpg');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            "></div>
+            <div class="lokasi-info">
+                <h3>Benteng Duurstede</h3>
+                <p>Benteng pertahanan Belanda yang sempat direbut oleh pasukan Pattimura.</p>
+                <small>📍 Saparua • ⚔️ Pertempuran • ⏳ Tahun 1817</small>
+            </div>
+        </div>
+
+        <div class="lokasi-card">
+            <div class="lokasi-image" style="
+                background-image: url('https://i.ytimg.com/vi/CuunKRt3ORI/maxresdefault.jpg');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            "></div>
+            <div class="lokasi-info">
+                <h3>Pulau Haruku</h3>
+                <p>Pulau tetangga yang menjadi basis dukungan perlawanan rakyat Maluku.</p>
+                <small>📍 Haruku • 🧵 Budaya • ⏳ 1800–1817</small>
+            </div>
+        </div>
+
+        <div class="lokasi-card">
+            <div class="lokasi-image" style="
+                background-image: url('https://live.staticflickr.com/4335/36375045446_c2f115aebb_b.jpg');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            "></div>
+            <div class="lokasi-info">
+                <h3>Desa Abubu</h3>
+                <p>Tempat lahir Martha Christina Tiahahu dan pusat dukungan rakyat.</p>
+                <small>📍 Saparua • 🎭 Sejarah Tokoh • ⏳ Tahun 1817</small>
+            </div>
+        </div>
+
+        <div class="lokasi-card">
+            <div class="lokasi-image" style="
+                background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/73/USNS_Mercy_off_the_coast_of_Ambon%2C_Indonesia.jpg');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            "></div>
+            <div class="lokasi-info">
+                <h3>Pulau Ambon</h3>
+                <p>Pusat administrasi Belanda dan pusat operasi militer besar.</p>
+                <small>📍 Ambon • 🎼 Sejarah • ⏳ Tahun 1817</small>
+            </div>
+        </div>
+
+        <div class="lokasi-card">
+            <div class="lokasi-image" style="
+                background-image: url('https://www.tribun-maluku.com/wp-content/uploads/2025/06/Kayu-Putih.webp');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            "></div>
+            <div class="lokasi-info">
+                <h3>Hutan Kayu Putih</h3>
+                <p>Tempat rapat rahasia dan penyusunan strategi perlawanan.</p>
+                <small>📍 Saparua • 🌿 Strategi • ⏳ Tahun 1817</small>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- FAKTOR & ANALISIS PAGE -->
+    <div id="analisis" class="page-content">
+        <h2 class="section-title">Faktor & Analisis</h2>
+        <div class="analisis-container">
+            <div class="analisis-box">
+                <h3>Faktor Penyebab Perang Maluku</h3>
+                <ul>
+                    <li>Sistem monopoli perdagangan rempah-rempah oleh VOC/Belanda yang merugikan rakyat Maluku</li>
+                    <li>Penerapan kerja paksa (kerja rodi) yang sangat memberatkan masyarakat lokal</li>
+                    <li>Pemusnahan tanaman rempah-rempah (ekstirpasi) untuk menjaga harga di pasar Eropa</li>
+                    <li>Penindasan terhadap kepercayaan dan budaya lokal oleh pemerintah kolonial</li>
+                    <li>Perlakuan tidak adil dan diskriminatif terhadap penduduk pribumi</li>
+                    <li>Beban pajak yang tinggi dan memberatkan rakyat</li>
+                </ul>
+            </div>
+
+            <div class="analisis-box">
+                <h3>Strategi Perlawanan</h3>
+                <ul>
+                    <li>Serangan mendadak terhadap benteng-benteng Belanda untuk mengejutkan musuh</li>
+                    <li>Memanfaatkan pengetahuan medan lokal dan kondisi geografis kepulauan</li>
+                    <li>Membangun persatuan antar pulau untuk memperkuat kekuatan perlawanan</li>
+                    <li>Menggunakan taktik gerilya dengan memanfaatkan hutan dan wilayah pegunungan</li>
+                    <li>Memobilisasi seluruh lapisan masyarakat termasuk perempuan dan anak-anak</li>
+                </ul>
+            </div>
+
+            <div class="analisis-box">
+                <h3>Dampak Perang Maluku</h3>
+                <ul>
+                    <li>Menginspirasi perlawanan-perlawanan lain di berbagai daerah Nusantara</li>
+                    <li>Memperkuat semangat nasionalisme dan kesadaran untuk melawan penjajahan</li>
+                    <li>Membuktikan bahwa rakyat pribumi mampu melawan kekuatan kolonial Eropa</li>
+                    <li>Pattimura dan Martha Christina Tiahahu diangkat sebagai Pahlawan Nasional Indonesia</li>
+                    <li>Menjadi bagian penting dari sejarah perjuangan kemerdekaan Indonesia</li>
+                    <li>Kerugian material dan korban jiwa yang besar dari kedua belah pihak</li>
+                </ul>
+            </div>
+
+            <div class="analisis-box">
+                <h3>Analisis Kegagalan Perlawanan</h3>
+                <ul>
+                    <li>Keterbatasan persenjataan dan teknologi militer dibanding Belanda</li>
+                    <li>Kekuatan pasukan Belanda yang lebih terorganisir dan terlatih</li>
+                    <li>Dukungan logistik dan persediaan yang terbatas</li>
+                    <li>Kurangnya koordinasi antar pulau dalam jangka panjang</li>
+                    <li>Strategi divide et impera (pecah belah) yang diterapkan Belanda</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <title>Our Team</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .page-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 80px;
+            font-size: 1.1em;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section - Card Tumpuk */
+        .hero-section {
+            position: relative;
+            height: 400px;
+            margin-bottom: 150px;
+            perspective: 1500px;
+        }
+
+        .hero-container {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-card {
+            position: absolute;
+            width: 220px;
+            height: 300px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.1s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-light {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-card:hover .hero-light {
+            opacity: 0.7;
+        }
+
+        /* Team Grid Section */
+        .team-section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .team-section-desc {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 60px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .lokasi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .lokasi-card {
+            background: rgba(30, 30, 46, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.1s ease-out;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .card-light {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .lokasi-card:hover .card-light {
+            opacity: 0.6;
+        }
+
+        .lokasi-image {
+            width: 100%;
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .lokasi-info {
+            padding: 30px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .lokasi-info h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .lokasi-info p {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+
+        .social-icon:hover {
+            background: rgba(100, 200, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .hero-section {
+                height: 300px;
+                margin-bottom: 100px;
+            }
+
+            .hero-card {
+                width: 160px;
+                height: 220px;
+            }
+
+            .lokasi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="team" class="page-content">
+        <h2 class="section-title">Meet our Team</h2>
+        <p class="section-subtitle">This website was created by Group 2, History Class XI-3. Thank you for visiting our website. This website was made entirely by our team.</p>
+<!-- Hero Cards - Tumpuk Tumpuk (7 Card) -->
+<div class="hero-section">
+    <div class="hero-container" id="heroContainer">
+
+        <div class="hero-card" data-index="0" style="left: 12%; top: 28%; transform: rotate(-22deg); z-index: 4;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fAytOpR.md.jpg" alt="Team 1">
+        </div>
+
+        <div class="hero-card" data-index="1" style="left: 24%; top: 26%; transform: rotate(-14deg); z-index: 5;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fAyDyoN.md.jpg" alt="Team 2">
+        </div>
+
+        <div class="hero-card" data-index="2" style="left: 36%; top: 16%; transform: rotate(-6deg); z-index: 6;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fAyZMUG.md.jpg" alt="Team 3">
+        </div>
+
+        <!-- CARD BARU (tengah) -->
+        <div class="hero-card" data-index="3" style="left: 48%; top: 6%; transform: rotate(0deg); z-index: 8;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fRJLUle.md.jpg" alt="Team 4">
+        </div>
+
+        <div class="hero-card" data-index="4" style="left: 60%; top: 16%; transform: rotate(6deg); z-index: 7;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fRYMRgp.md.jpg" alt="Team 5">
+        </div>
+
+        <div class="hero-card" data-index="5" style="left: 72%; top: 26%; transform: rotate(14deg); z-index: 6;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fAymVBS.md.jpg" alt="Team 6">
+        </div>
+
+        <!-- CARD KE-7 -->
+        <div class="hero-card" data-index="6" style="left: 84%; top: 28%; transform: rotate(22deg); z-index: 5;">
+            <div class="hero-light"></div>
+            <img src="https://iili.io/fRhDXa4.md.jpg" alt="Team 7">
+        </div>
+
+    </div>
+</div>
+
+
+
+        <!-- Team Section -->
+        <h2 class="team-section-title">Team</h2>
+        <p class="team-section-desc">We are a supportive team that always encourages and helps each other, creating a positive and comfortable environment where everyone can grow, share ideas freely, and feel valued. We believe that strong support and respect are the foundation of every success.</p>
+        <div class="lokasi-grid" id="teamGrid">
+            <div class="lokasi-card" data-card="0">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fRYMRgp.md.jpg'); background-color: #94a3b8;"></div>
+                <div class="lokasi-info">
+                    <h3>Aldy Tritama</h3>
+                    <p>Suka dibilang serem padahal aslinya lemah lembut dan penyayang, wUkUkkUkKuUk -fajar sedboy</p>
+                    <a href="https://www.instagram.com/alelol_11?igsh=bmM3NjF6Z3ptMWNi" class="social-icon" target="_blank" rel="noopener noreferrer" title="Instagram Aldy">📷</a>
+                </div>
+            </div>
+
+            <div class="lokasi-card" data-card="1">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fRJLUle.md.jpg'); background-color: #d8b4fe;"></div>
+                <div class="lokasi-info">
+                    <h3>Kayla Nuranisa</h3>
+                    <p>I really enjoy technology, especially coding and learning new things in the digital world.</p>
+                    <a href="https://www.instagram.com/kylanaa_?igsh=MWY5MTM1eXluZXpzag==" class="social-icon" target="_blank" rel="noopener noreferrer" title="Instagram Kayla">📷</a>
+                </div>
+            </div>
+
+            <div class="lokasi-card" data-card="2">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fAymVBS.md.jpg'); background-color: #581c87;"></div>
+                <div class="lokasi-info">
+                    <h3>Hadist Rajwa Akbar</h3>
+                    <p>Suka dibilang bibit bibit dpr padahal ga pengen jadi dpr</p>
+                    <a href="https://www.instagram.com/akbar.hra?igsh=ZWFteHNzZnZudzQx" class="social-icon" target="_blank" rel="noopener noreferrer" title="Instagram Hadist">📷</a>
+                </div>
+            </div>
+
+            <div class="lokasi-card" data-card="3">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fAytOpR.md.jpg'); background-color: #6b21a8;"></div>
+                <div class="lokasi-info">
+                    <h3>Naja Alea Rahma</h3>
+                    <p>Saya suka banget sama aroma hujan karena rasanya menenangkan dan membawa suasana yang damai.</p>
+                    <a href="https://www.instagram.com/njleaa_?igsh=MW9xMTRzcXFma3g5bg== " class="social-icon" target="_blank" rel="noopener noreferrer" title="Naja">📷</a>
+                </div>
+            </div>
+
+            <div class="lokasi-card" data-card="3">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fAyZMUG.md.jpg'); background-color: #6b21a8;"></div>
+                <div class="lokasi-info">
+                    <h3>Muhammad Rizky</h3>
+                    <p>Langkah Lebih Panjang. Rata-rata, orang tinggi punya langkah yang lebih panjang, jadi mereka bisa berjalan atau berlari lebih cepat tanpa terasa.</p>
+                    <a href="https://www.instagram.com/mrzkyyyyyyyyyyyy?igsh=MXNram4xbWdyY3cxag==" class="social-icon" target="_blank" rel="noopener noreferrer" title="Instagram Rizky">📷</a>
+                </div>
+            </div>
+
+            <div class="lokasi-card" data-card="3">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fAyDyoN.md.jpg'); background-color: #6b21a8;"></div>
+                <div class="lokasi-info">
+                    <h3>Ultuf Ariski</h3>
+                    <p>Saya suka menjelajahi berbagai dunia lewat komik, manga, dan web novel. Dari cerita yang ringan sampai yang bikin mikir panjang, membaca selalu jadi cara favorit saya untuk beristirahat sekaligus menemukan inspirasi.</p>
+                    <a href="https://www.instagram.com/ultftft?igsh=MWloZHgzcnR4YTJ5Yw==" class="social-icon" target="_blank" rel="noopener noreferrer" title="Instagram Ultuf">📷</a>
+                </div>
+            </div>
+
+            <div class="lokasi-card" data-card="3">
+                <div class="card-light"></div>
+                <div class="lokasi-image" style="background-image: url('https://iili.io/fRhDXa4.md.jpg'); background-color: #6b21a8;"></div>
+                <div class="lokasi-info">
+                    <h3>Anik Dita Agustin</h3>
+                    <p>Suka dibilang judes padahal gua baik hati dan tidak sombong</p>
+                    <a href="https://www.instagram.com/spisy_yy?igsh=MTJkdXAxcm1ueTJ1aQ==" class="social-icon" target="_blank" rel="noopener noreferrer" title="Instagram Ultuf">📷</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Efek 3D untuk Hero Cards (yang tumpuk-tumpuk)
+        const heroCards = document.querySelectorAll('.hero-card');
+        
+        heroCards.forEach((card, index) => {
+            const light = card.querySelector('.hero-light');
+            let baseRotation = [-20, -14, -8, 0, 8, 14, 20][index];
+            
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 15;
+                const rotateY = (centerX - x) / 15;
+                
+                card.style.transform = `rotate(${baseRotation}deg) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.1)`;
+                card.style.zIndex = '20';
+                
+                // Efek cahaya
+                light.style.background = `radial-gradient(circle 150px at ${x}px ${y}px, rgba(100, 200, 255, 0.4), transparent)`;
+                light.style.opacity = '0.7';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `rotate(${baseRotation}deg)`;
+                card.style.zIndex = index === 2 ? '7' : '5';
+                light.style.opacity = '0';
+            });
+        });
+
+        // Efek 3D untuk Team Cards
+        const teamCards = document.querySelectorAll('.lokasi-card');
+        
+        teamCards.forEach(card => {
+            const light = card.querySelector('.card-light');
+            
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+                
+                // Efek cahaya
+                light.style.background = `radial-gradient(circle 200px at ${x}px ${y}px, rgba(100, 200, 255, 0.3), transparent)`;
+                light.style.opacity = '0.6';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                light.style.opacity = '0';
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+    <!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-column">
+      <div class="logo">Kelompok Dua</div>
+      <p>Kelompok Sejarah dari kelas XI-3 mendapatkan project yaitu Perang Maluku atau Pattimura</p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/kylanaa_?igsh=MWY5MTM1eXluZXpzag==" target="_blank" class="social-icon" title="Instagram">📷</a>
+        <a href="https://line.me/ti/p/BzwHL5-Amx" target="_blank" class="social-icon" title="LINE">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <p>Jelajahi sejarah perjuangan Perang Maluku dan tokoh-tokoh pahlawan yang membela tanah air.</p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+/* FOOTER STYLE */
+.footer {
+  background: linear-gradient(135deg, #142642, #00256e);
+  color: white;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.footer-column {
+  max-width: 400px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.footer-column h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.footer-column p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e6f0ff;
+}
+
+.social-icons {
+  margin-top: 15px;
+}
+
+.social-icon {
+  font-size: 24px;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  display: inline-block;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+</style>
+
+
+    <script>
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Tampilkan halaman yang dipilih
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+
+            // Update active state di navbar
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Data Tokoh
+        const tokohData = {
+            pattimura: {
+                nama: "Kapitan Pattimura",
+                role: "Pemimpin Perlawanan Maluku",
+                img: "https://i.ibb.co.com/63LrNf6/pattimura-pahlawan-nasional-dari-tanah-maluku-ini-sosoknya-43.jpg",
+                lahir: "8 Juni 1783",
+                wafat: "16 Desember 1817",
+                deskripsi: "Thomas Matulessy, lebih dikenal sebagai Kapitan Pattimura, adalah pahlawan nasional Indonesia yang memimpin perlawanan rakyat Maluku melawan penjajahan Belanda pada tahun 1817. Ia dilahirkan di Desa Haria, Pulau Saparua, Maluku Tengah.",
+                perjuangan: [
+                    "Memimpin serangan ke Benteng Duurstede pada 16 Mei 1817",
+                    "Berhasil merebut benteng dan menewaskan Residen Belanda Anthonie Reebok",
+                    "Mengorganisir perlawanan di berbagai pulau di Maluku",
+                    "Memobilisasi rakyat melawan sistem monopoli dan kerja paksa",
+                    "Dieksekusi mati dengan cara digantung pada 16 Desember 1817"
+                ],
+                warisan: "Pattimura diangkat sebagai Pahlawan Nasional Indonesia dan menjadi simbol perlawanan terhadap penjajahan. Namanya diabadikan dalam berbagai monumen, jalan, dan bahkan nama bandara di Ambon."
+            },
+            martha: {
+                nama: "Christina Martha Tiahahu",
+                role: "Pahlawan Wanita Maluku",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtcaOpzyfTzgx960VolriAuanCIDW1VR8lDA&s",
+                lahir: "4 Januari 1800",
+                wafat: "2 Januari 1818",
+                deskripsi: "Martha Christina Tiahahu adalah pahlawan nasional Indonesia yang berjuang bersama ayahnya, Paulus Tiahahu, dan Kapitan Pattimura melawan Belanda. Meskipun masih sangat muda (17 tahun), ia menunjukkan keberanian luar biasa.",
+                perjuangan: [
+                    "Ikut bertempur bersama pasukan Pattimura sejak usia muda",
+                    "Menolak menyerah meskipun ditangkap oleh tentara Belanda",
+                    "Melakukan perlawanan dengan menolak makan selama pengangkutan ke Jawa",
+                    "Menginspirasi perlawanan dengan semangat pantang menyerah",
+                    "Wafat di atas kapal dalam perjalanan pengasingan ke Jawa"
+                ],
+                warisan: "Martha Christina Tiahahu diangkat sebagai Pahlawan Nasional pada tahun 1969. Ia menjadi simbol keberanian wanita Indonesia dan inspirasi bagi generasi muda."
+            },
+            reebok: {
+                nama: "Anthonie Reebok",
+                role: "Residen Belanda di Saparua",
+                img: "https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/2022/01/28/1375044843.jpg",
+                deskripsi: "Anthonie Reebok adalah Residen Belanda yang bertugas di Benteng Duurstede, Saparua. Ia menjadi simbol penindasan kolonial dengan kebijakan kerasnya terhadap rakyat Maluku.",
+                kebijakan: [
+                    "Menerapkan sistem monopoli perdagangan rempah-rempah yang merugikan rakyat",
+                    "Memaksa rakyat melakukan kerja paksa (kerja rodi)",
+                    "Menindas keras setiap bentuk perlawanan rakyat",
+                    "Memusnahkan tanaman rempah-rempah rakyat (ekstirpasi)",
+                    "Menjadi target utama dalam serangan Benteng Duurstede"
+                ],
+                akhir: "Anthonie Reebok tewas dalam serangan Pattimura ke Benteng Duurstede pada 16 Mei 1817. Kematiannya memicu balasan keras dari pemerintah kolonial Belanda."
+            },
+            paulus: {
+                nama: "Paulus Tiahahu",
+                role: "Pemimpin Perjuangan Nusa Laut",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmW15pe0jQr9ghkcPpneIDO_Rn7PheO2bzsg&s",
+                deskripsi: "Paulus Tiahahu adalah ayah dari Martha Christina Tiahahu dan salah satu tokoh penting dalam perlawanan Maluku. Ia merupakan pemimpin masyarakat di Nusa Laut yang aktif mendukung perjuangan Pattimura.",
+                perjuangan: [
+                    "Memimpin perlawanan di Pulau Nusa Laut",
+                    "Mengorganisir rakyat untuk melawan monopoli Belanda",
+                    "Mendidik putrinya Martha untuk ikut berjuang",
+                    "Berkoordinasi dengan Pattimura dalam strategi perlawanan",
+                    "Ditangkap dan dieksekusi oleh Belanda"
+                ],
+                warisan: "Paulus Tiahahu dikenang sebagai pemimpin yang berani dan mendidik generasi penerus untuk melawan ketidakadilan. Pengorbanannya bersama putrinya menjadi inspirasi perjuangan rakyat Maluku."
+            },
+            said: {
+                nama: "Said Perintah",
+                role: "Komandan Pasukan Pattimura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVbBCZ9SjgvlWrMzpaUYYccqazms-NkKsroQ&s",
+                deskripsi: "Said Perintah adalah salah satu komandan pasukan yang setia mendampingi Pattimura dalam perlawanan melawan Belanda. Ia dikenal sebagai prajurit yang berani dan strategis.",
+                perjuangan: [
+                    "Ikut dalam serangan Benteng Duurstede",
+                    "Memimpin pasukan dalam berbagai pertempuran",
+                    "Menggunakan taktik gerilya untuk melawan Belanda",
+                    "Mempertahankan wilayah-wilayah strategis di Maluku",
+                    "Berjuang hingga akhir bersama Pattimura"
+                ],
+                warisan: "Said Perintah dikenang sebagai prajurit setia yang tidak pernah menyerah. Pengabdiannya dalam perjuangan kemerdekaan menjadi teladan bagi generasi berikutnya."
+            }
+        };
+
+        function openTokohModal(tokohId) {
+            const modal = document.getElementById('tokohModal');
+            const modalBody = document.getElementById('modalBody');
+            const tokoh = tokohData[tokohId];
+
+            let content = `
+                <div class="modal-header">
+                    <img src="${tokoh.img}" alt="${tokoh.nama}" class="modal-avatar">
+                    <div class="modal-header-text">
+                        <h2>${tokoh.nama}</h2>
+                        <p class="role">${tokoh.role}</p>
+                        ${tokoh.lahir ? `<p style="color: #ccc; margin-top: 10px;">📅 ${tokoh.lahir} - ${tokoh.wafat}</p>` : ''}
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <p>${tokoh.deskripsi}</p>
+                    
+                    ${tokoh.perjuangan ? `
+                        <h3>⚔️ Perjuangan & Kontribusi</h3>
+                        <ul>
+                            ${tokoh.perjuangan.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                    
+                    ${tokoh.kebijakan ? `
+                        <h3>📜 Kebijakan & Tindakan</h3>
+                        <ul>
+                            ${tokoh.kebijakan.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                    
+                    ${tokoh.warisan ? `
+                        <h3>🏆 Warisan & Penghargaan</h3>
+                        <p>${tokoh.warisan}</p>
+                    ` : ''}
+                    
+                    ${tokoh.akhir ? `
+                        <h3>💔 Akhir Hayat</h3>
+                        <p>${tokoh.akhir}</p>
+                    ` : ''}
+                </div>
+            `;
+
+            modalBody.innerHTML = content;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTokohModal(event) {
+            if (!event || event.target.id === 'tokohModal' || event.target.classList.contains('modal-close')) {
+                const modal = document.getElementById('tokohModal');
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal dengan tombol ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeTokohModal();
+            }
+        });
+    </script>
+</body>
